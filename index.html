@@ -65,7 +65,7 @@ svg{display:block;overflow:visible}
  #party{width:42vh;left:50%;bottom:15.5vh}#egg{left:50%;width:15vh;bottom:2vh}#pter{left:27vw;top:12vh}
  .leafL{left:-7vh}.leafR{right:-7vh}
 }
-@media(max-aspect-ratio:1/1){#world.card #trex{transform:scale(.56)}}
+@media(max-aspect-ratio:1/1){#world.card #trex{transform:scale(.3)}}
 .hop>svg{animation:hop .7s ease-out!important;transform-origin:50% 100%}
 /*rig*/
 .mJaw{animation:jaw 3.4s ease-in-out infinite}.mJawC{animation:jawC 2.9s ease-in-out infinite}
@@ -101,11 +101,14 @@ svg{display:block;overflow:visible}
 #card{pointer-events:auto;position:relative;width:min(100%,400px,max(68vh,320px));background:var(--cream);border-radius:26px;padding:clamp(14px,2.8vh,26px) 20px clamp(12px,2.2vh,20px);text-align:center;box-shadow:inset 0 0 0 5px #fff6dc,inset 0 0 0 8px #e5bd6c,0 14px 0 -3px #1b503c73,0 26px 50px #0a3a3566;animation:pop .9s cubic-bezier(.2,1.7,.4,1) both;max-height:96vh;overflow:auto;scrollbar-width:none}
 #card h2{margin:0;font:400 38px/1.02 "Lilita One","Baloo 2","Arial Black",sans-serif;color:#d2492c;text-wrap:balance;overflow-wrap:anywhere}
 #card .inv{margin:4px 0 2px;font-size:clamp(17px,2.4vh,20px)}
-#logo{width:min(100%,38vh);margin:0 auto}
+#logo{width:min(100%,34vh);margin:0 auto}
 #card .sub{margin:0 0 clamp(4px,1.2vh,10px);font:700 clamp(20px,2.9vh,24px)/1.2 "Cabin Condensed","Arial Narrow",sans-serif;color:#43160e}
-.rb{width:min(100%,46vh);margin:0 auto}.rb text{font:700 27px "Cabin Condensed","Arial Narrow",sans-serif;fill:#43160e;letter-spacing:.5px}
+.rb{width:min(100%,39vh);margin:0 auto}.rb text{font:700 27px "Cabin Condensed","Arial Narrow",sans-serif;fill:#43160e;letter-spacing:.5px}
 dl{display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 9px;margin:clamp(4px,1.2vh,10px) 0 0;font:700 clamp(19px,2.8vh,23px)/1.28 "Cabin Condensed","Arial Narrow",sans-serif;text-align:left;color:#43160e}
 dt{text-align:right;color:#a3401f}dd{margin:0}
+#tips{margin-top:clamp(5px,1.1vh,10px);padding:clamp(6px,1.1vh,10px) 12px;border-radius:16px;background:#fbe7bd;text-align:left;color:#43160e;font:600 clamp(15px,2vh,17px)/1.22 "Cabin Condensed","Arial Narrow",sans-serif}
+#tips h3{margin:0 0 4px;text-align:center;font:400 clamp(17px,2.3vh,20px)/1.1 "Lilita One","Arial Black",sans-serif;color:#a3401f}#tips ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(3px,.7vh,7px)}#tips li{display:flex;gap:9px;align-items:center}#tips svg{flex:none;width:24px;height:24px}#tips b{font-weight:700}
+@media(max-height:560px) and (min-width:600px){#card{width:min(100%,680px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 18px;align-items:center}#logo{width:min(100%,62vh)}}
 #map{position:relative;display:inline-block;color:#17618f;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}#map::after{content:"";position:absolute;inset:-9px -12px}#map svg{display:inline-block;width:.95em;height:.95em;margin:0 3px 0 6px;vertical-align:-.1em}#map small{font-size:.8em}#map:focus-visible{outline-color:#17618f}
 .row{display:flex;justify-content:center;gap:10px;margin-top:clamp(8px,1.5vh,14px);flex-wrap:wrap}
 .btn{min-height:44px;padding:4px 20px;border-radius:30px;background:var(--gold);box-shadow:0 4px 0 #b9771a;color:#3b2206;font-size:16px}
@@ -259,15 +262,21 @@ dt{text-align:right;color:#a3401f}dd{margin:0}
 
 <canvas id="fx" class="full"></canvas>
 
-<section id="wrap" class="full" hidden><article id="card" tabindex="-1">
+<section id="wrap" class="full" hidden><article id="card" tabindex="-1"><div>
  <h2 id="who" hidden></h2>
  <svg class="rb" viewBox="0 0 360 66" role="img" id="rb1"></svg>
  <svg id="logo" viewBox="0 0 400 226" role="img" aria-label="Neo’s kalas!"><defs><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1408" stop-opacity=".22"/></linearGradient></defs><g id="lg" font-family="Lilita One,Arial Black,sans-serif" text-anchor="middle" stroke-linejoin="round"></g></svg>
  <p class="sub">Ett dundrande dinosauriekalas!</p>
+ </div><div>
  <svg class="rb" viewBox="0 0 360 58" role="img" id="rb2"></svg>
  <dl><dt>Tid:</dt><dd>Samling kl. 12:00</dd><dt>Plats:</dt><dd><a id="map" href="https://maps.app.goo.gl/Z4ozV5gLMKVD1Bx88?g_st=ac" target="_blank" rel="noopener" aria-label="Funplays Uppsala, öppna i Google Maps">Funplays Uppsala<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500C7 1.500 3.500 5.200 3.500 10C3.500 16 12 23 12 23S20.500 16 20.500 10C20.500 5.200 17 1.500 12 1.500Z" fill="#e2503f"/><circle cx="12" cy="10" r="3.600" fill="#fff7e3"/></svg><small>Visa karta</small></a></dd><dt>OSA:</dt><dd>Senast 10 januari</dd></dl>
+ <section id="tips"><h3>Bra att tänka på</h3><ul>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14l-2.500 10h-9Z" fill="#3f9fd0"/><path d="M9 12l1 10M15 12l-1 10" stroke="#225f9e" stroke-width="1.500"/><path d="M4 12.500C2 8 6 6.500 7.500 7C8 3 16 3 16.500 7C18 6.500 22 8 20 12.500Z" fill="#f2a9b4"/><circle cx="12" cy="3.500" r="2.300" fill="#e2503f"/></svg><span><b>Allergi eller specialkost?</b> Säg till i svaret.</span></li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h9v10c0 2-1 3-3 4.500L9 21c-3 2.500-7-1-4.500-4L8 13Z" fill="#5aa845"/><path d="M8 2h9v4H8Z" fill="#f6b62e"/><path d="M8 8.500h9" stroke="#3a7c33" stroke-width="1.500"/><g fill="#fff7e3"><circle cx="8" cy="18" r="1"/><circle cx="11" cy="16" r="1"/><circle cx="6.500" cy="20" r="1"/></g></svg><span><b>Trampolinstrumpor</b> behövs på trampolinerna. Finns att köpa på Funplays.</span></li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l2 20h-6L12 9L10 22H4Z" fill="#f08a33"/><path d="M6 2h12l.4 3.500H5.600Z" fill="#bd5418"/></svg><span><b>Oömma kläder</b> och långbyxor eller strumpbyxor, så slipper knäna skrubbsår.</span></li>
+ </ul></section>
  <div class="row"><button class="btn" id="look">Se festen</button><button class="btn q" id="again">Spela igen</button></div>
-</article></section>
+</div></article></section>
 <button id="open" class="btn" hidden>Öppna inbjudan</button>
 <button id="mute" aria-label="Stäng av ljudet" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#173d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#173d2b"/><path class="on" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="off" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
 
